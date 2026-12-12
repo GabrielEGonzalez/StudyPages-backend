@@ -1,5 +1,8 @@
 allowBuilds:
   '@prisma/engines': true
-  esbuild: true
+  bcrypt: true
   prisma: true
   workerd: true
+  esbuild: true
+  sharp: true
+
