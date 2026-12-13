@@ -68,4 +68,24 @@ export class UsersService {
       throw new BadRequestException(`El id "${id}" no es un UUID válido`);
     }
   }
+
+
+  async findByEmail(email: string) {
+    return this.prisma.user.findUnique({
+      where: { email },
+    });
+  }
+
+  async create(data: { name: string; email: string; passwordHash: string }) {
+    return this.prisma.user.create({
+      data,
+    });
+  }
+
+
+async findById(id: string) {
+  return this.prisma.user.findUnique({
+    where: { id },
+  });
+}
 }
